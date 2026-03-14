@@ -1,5 +1,5 @@
 import { useState } from "react";
-import './StateTodo.css';
+import style from './StateTodo.module.css';
 
 export default function StateTodo() {
     const [maxId, setMaxId] = useState(0);
@@ -45,8 +45,8 @@ export default function StateTodo() {
 
     const handleSort = e => {
         const sorted = [...todo];
-        sorted.sort((m,n) => {
-            if(desc){
+        sorted.sort((m, n) => {
+            if (desc) {
                 return n.created.getTime() - m.created.getTime();
             } else {
                 return m.created.getTime() - n.created.getTime();
@@ -57,7 +57,7 @@ export default function StateTodo() {
     }
 
     return (
-        <div>
+        <div className={style.todolist}>
             <label>
                 Todo:
                 <input type="text" name="title"
@@ -69,17 +69,19 @@ export default function StateTodo() {
             </button>
             <hr />
             <ul>
-                {todo.map(item => (
-                    <li key={item.id} className={item.isDone ? 'done' : ''}>
-                        {item.title}
-                        <button type="button" onClick={handleDone} data-id={item.id}>
-                            Done
-                        </button>
-                        <button type="button" onClick={handleRemove} data-id={item.id}>
-                            Remove
-                        </button>
-                    </li>
-                ))}
+                {todo.length === 0 && '未完了のタスクはありません'}
+                {todo.length > 0 &&
+                    todo.map(item => (
+                        <li key={item.id} className={item.isDone ? 'done' : ''}>
+                            {item.title}
+                            <button type="button" onClick={handleDone} data-id={item.id}>
+                                Done
+                            </button>
+                            <button type="button" onClick={handleRemove} data-id={item.id}>
+                                Remove
+                            </button>
+                        </li>
+                    ))}
             </ul>
         </div>
     );
