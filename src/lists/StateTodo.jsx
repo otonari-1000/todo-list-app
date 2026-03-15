@@ -1,5 +1,6 @@
 import { useState } from "react";
 import style from './StateTodo.module.css';
+import ShowTodo from "./ShowTodo";
 
 export default function StateTodo() {
     const [maxId, setMaxId] = useState(0);
@@ -22,26 +23,10 @@ export default function StateTodo() {
             }
         ]);
         setMaxId(id => id + 1);
+        setTitle("");
     };
 
-    const handleDone = e => {
-        setTodo(todo.map(item => {
-            if (item.id === Number(e.target.dataset.id)) {
-                return ({
-                    ...item,
-                    isDone: true
-                })
-            } else {
-                return item
-            }
-        }));
-    };
-
-    const handleRemove = e => {
-        setTodo(todo.filter(item =>
-            item.id !== Number(e.target.dataset.id)
-        ));
-    };
+    
 
     const handleSort = e => {
         const sorted = [...todo];
@@ -68,21 +53,7 @@ export default function StateTodo() {
                 sort({desc ? '↑' : '↓'})
             </button>
             <hr />
-            <ul>
-                {todo.length === 0 && '未完了のタスクはありません'}
-                {todo.length > 0 &&
-                    todo.map(item => (
-                        <li key={item.id} className={item.isDone ? 'done' : ''}>
-                            {item.title}
-                            <button type="button" onClick={handleDone} data-id={item.id}>
-                                Done
-                            </button>
-                            <button type="button" onClick={handleRemove} data-id={item.id}>
-                                Remove
-                            </button>
-                        </li>
-                    ))}
-            </ul>
+            <ShowTodo todo={todo} setTodo={setTodo}/>
         </div>
     );
 }
